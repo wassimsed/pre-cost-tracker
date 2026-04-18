@@ -29,11 +29,19 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "CostFlow — Méthode des Coûts Préétablis" },
+      {
+        name: "description",
+        content:
+          "Outil interactif d'analyse des coûts préétablis et des écarts en comptabilité analytique. Inspiré des grands logiciels FP&A.",
+      },
+      { name: "author", content: "ESI 2CS — Projet ASI" },
+      { property: "og:title", content: "CostFlow — Méthode des Coûts Préétablis" },
+      {
+        property: "og:description",
+        content:
+          "Analysez les écarts, visualisez vos budgets et pilotez la performance.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
