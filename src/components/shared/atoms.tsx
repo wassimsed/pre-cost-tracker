@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { formatEuro } from "@/lib/calculations";
+import { formatDA } from "@/lib/calculations";
 
 export function VarianceBadge({ value, large = false }: { value: number; large?: boolean }) {
   const favorable = value < 0;
@@ -15,7 +15,7 @@ export function VarianceBadge({ value, large = false }: { value: number; large?:
       variant="outline"
       className={`${cls} border ${large ? "px-3 py-1 text-sm" : ""} font-semibold`}
     >
-      {symbol} {formatEuro(value)} {label}
+      {symbol} {formatDA(value)} {label}
     </Badge>
   );
 }
@@ -23,7 +23,7 @@ export function VarianceBadge({ value, large = false }: { value: number; large?:
 export function VarianceText({ value }: { value: number }) {
   const favorable = value < 0;
   const cls = favorable ? "text-success" : value > 0 ? "text-danger" : "text-muted-foreground";
-  return <span className={`${cls} font-semibold`}>{formatEuro(value)}</span>;
+  return <span className={`${cls} font-semibold`}>{formatDA(value)}</span>;
 }
 
 export function FormulaBlock({ children }: { children: React.ReactNode }) {

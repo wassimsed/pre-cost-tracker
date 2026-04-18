@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 import type { Project } from "@/lib/types";
-import { computeProject, formatEuro, formatNumber } from "@/lib/calculations";
+import { computeProject, formatDA, formatNumber } from "@/lib/calculations";
 import { VarianceBadge } from "@/components/shared/atoms";
 
 interface Props {
@@ -26,7 +26,7 @@ export function ProjectsList({ projects, openProject, newProject }: Props) {
         <Kpi label="Centres d'analyse" value={centers.toString()} />
         <Kpi
           label="Meilleur écart"
-          value={formatEuro(best)}
+          value={formatDA(best)}
           extra={
             <Badge className="bg-success-bg text-success border-0 mt-1">
               {best < 0 ? "Favorable" : best > 0 ? "Défavorable" : "—"}

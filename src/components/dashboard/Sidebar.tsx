@@ -48,11 +48,6 @@ export function Sidebar({ current, onSelect, goLanding }: Props) {
           );
         })}
       </nav>
-      <div className="p-4 border-t border-sidebar-border">
-        <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs opacity-80">
-          v1.0 — ESI 2CS
-        </span>
-      </div>
     </aside>
   );
 }

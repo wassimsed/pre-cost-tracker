@@ -42,7 +42,7 @@ export function Documentation() {
       <Section title="Terminologie">
         <ul className="list-disc list-inside space-y-1">
           <li><strong>Standard technique</strong> : norme de quantité (ex. 4 kg/produit)</li>
-          <li><strong>Standard monétaire</strong> : norme de prix (ex. 40 €/kg)</li>
+          <li><strong>Standard monétaire</strong> : norme de prix (ex. 6 000 DA/kg)</li>
           <li>
             <strong>Coût standard unitaire</strong> = Standard technique × Standard monétaire
           </li>

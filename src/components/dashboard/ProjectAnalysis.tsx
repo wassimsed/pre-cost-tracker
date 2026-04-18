@@ -42,7 +42,7 @@ import {
   budgetAt,
   computeProject,
   cuoAt,
-  formatEuro,
+  formatDA,
   formatNumber,
 } from "@/lib/calculations";
 import type { Project } from "@/lib/types";
@@ -90,19 +90,19 @@ export function ProjectAnalysis({ project, onBack, onDelete }: Props) {
         <KpiCard
           title="CPPP"
           subtitle={`Production Prévue (${formatNumber(project.productionPrevue)} u.)`}
-          value={formatEuro(t.CPPP)}
+          value={formatDA(t.CPPP)}
           formula="Qté Prévues × Coût Unitaire Préétabli"
         />
         <KpiCard
           title="CPPR"
           subtitle={`Production Réelle (${formatNumber(project.productionReelle)} u.)`}
-          value={formatEuro(t.CPPR)}
+          value={formatDA(t.CPPR)}
           formula="Qté Réelles × Coût Unitaire Préétabli"
         />
         <KpiCard
           title="CRPR"
           subtitle="Coût Réel Production Réelle"
-          value={formatEuro(t.CRPR)}
+          value={formatDA(t.CRPR)}
           formula="Qté Réelles consommées × Coût Réel"
         />
         <EcartCard ecart={t.ecartGlobal} />
@@ -168,11 +168,11 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                         if (name === "CPPR" && item) {
                           const ecart = item.CRPR - item.CPPR;
                           return [
-                            `${formatEuro(v)} (écart: ${formatEuro(ecart)})`,
+                            `${formatDA(v)} (écart: ${formatDA(ecart)})`,
                             name,
                           ];
                         }
-                        return [formatEuro(v), name];
+                        return [formatDA(v), name];
                       }}
                     />
                     <Legend />
@@ -207,7 +207,7 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                         stroke="#64748B"
                         width={100}
                       />
-                      <Tooltip formatter={(v: number) => formatEuro(v)} />
+                      <Tooltip formatter={(v: number) => formatDA(v)} />
                       <ReferenceLine x={0} stroke="#22334D" />
                       <Bar dataKey="ecart" radius={4}>
                         {ecartData.map((d, i) => (
@@ -243,7 +243,7 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                           <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip formatter={(v: number) => formatEuro(v)} />
+                      <Tooltip formatter={(v: number) => formatDA(v)} />
                       <Legend
                         verticalAlign="bottom"
                         wrapperStyle={{ fontSize: 11 }}
@@ -254,7 +254,7 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                     <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
                       CRPR Total
                     </p>
-                    <p className="font-bold text-primary">{formatEuro(t.CRPR)}</p>
+                    <p className="font-bold text-primary">{formatDA(t.CRPR)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -287,10 +287,10 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                         <TableCell className="font-medium">{d.element}</TableCell>
                         <TableCell className="text-muted-foreground">{d.unite ?? "—"}</TableCell>
                         <TableCell className="text-right">{formatNumber(d.quantiteReelle)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(d.coutUnitaireReel)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CRPR)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CPPR)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CPPP)}</TableCell>
+                        <TableCell className="text-right">{formatDA(d.coutUnitaireReel)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CRPR)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CPPR)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CPPP)}</TableCell>
                         <TableCell className="text-right">
                           <VarianceText value={c.ecart} />
                         </TableCell>
@@ -311,11 +311,11 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                           {formatNumber(ic.uoReellesConsommees)}
                         </TableCell>
                         <TableCell className="text-right">
-                          {formatEuro(ic.coutUnitaireReelUO)}
+                          {formatDA(ic.coutUnitaireReelUO)}
                         </TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CRPR)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CPPR)}</TableCell>
-                        <TableCell className="text-right">{formatEuro(c.CPPP)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CRPR)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CPPR)}</TableCell>
+                        <TableCell className="text-right">{formatDA(c.CPPP)}</TableCell>
                         <TableCell className="text-right">
                           <VarianceText value={c.ecart} />
                         </TableCell>
@@ -325,10 +325,10 @@ CRPR                 = Quantités réellement consommées × Coût Unitaire Rée
                   })}
                   <TableRow className="bg-primary text-primary-foreground font-bold">
                     <TableCell colSpan={4}>TOTAL</TableCell>
-                    <TableCell className="text-right">{formatEuro(t.CRPR)}</TableCell>
-                    <TableCell className="text-right">{formatEuro(t.CPPR)}</TableCell>
-                    <TableCell className="text-right">{formatEuro(t.CPPP)}</TableCell>
-                    <TableCell className="text-right">{formatEuro(t.ecartGlobal)}</TableCell>
+                    <TableCell className="text-right">{formatDA(t.CRPR)}</TableCell>
+                    <TableCell className="text-right">{formatDA(t.CPPR)}</TableCell>
+                    <TableCell className="text-right">{formatDA(t.CPPP)}</TableCell>
+                    <TableCell className="text-right">{formatDA(t.ecartGlobal)}</TableCell>
                     <TableCell>{senseBadge(t.ecartGlobal)}</TableCell>
                   </TableRow>
                 </TableBody>
@@ -430,7 +430,7 @@ function EcartCard({ ecart }: { ecart: number }) {
     <Card className={`shadow-md ${bgCls}`}>
       <CardContent className="p-5">
         <p className={`text-xs uppercase tracking-wider font-bold ${textCls}`}>Écart Global</p>
-        <p className="mt-3 text-2xl font-bold text-foreground">{formatEuro(ecart)}</p>
+        <p className="mt-3 text-2xl font-bold text-foreground">{formatDA(ecart)}</p>
         <Badge className={`mt-2 ${fav ? "bg-success" : ecart > 0 ? "bg-danger" : "bg-muted-foreground"} text-white border-0`}>
           {label}
         </Badge>
@@ -534,7 +534,7 @@ function BudgetRow({
       <TableCell className="font-medium">{label}</TableCell>
       {values.map((v, i) => (
         <TableCell key={i} className={`text-right ${levels[i].cls ?? ""}`}>
-          {decimals > 0 ? `${formatNumber(v, decimals)} €` : formatEuro(v)}
+          {decimals > 0 ? `${formatNumber(v, decimals)} DA` : formatDA(v)}
         </TableCell>
       ))}
     </TableRow>

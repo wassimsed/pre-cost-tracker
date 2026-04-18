@@ -18,13 +18,13 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatEuro } from "@/lib/calculations";
+import { eurToDa, formatDA } from "@/lib/calculations";
 
 const chartData = [
-  { name: "MP", CRPR: 660000, CPPR: 672000 },
-  { name: "MOD", CRPR: 580000, CPPR: 588000 },
-  { name: "Fabrication", CRPR: 160000, CPPR: 168000 },
-  { name: "Montage", CRPR: 100000, CPPR: 100800 },
+  { name: "MP", CRPR: eurToDa(660000), CPPR: eurToDa(672000) },
+  { name: "MOD", CRPR: eurToDa(580000), CPPR: eurToDa(588000) },
+  { name: "Fabrication", CRPR: eurToDa(160000), CPPR: eurToDa(168000) },
+  { name: "Montage", CRPR: eurToDa(100000), CPPR: eurToDa(100800) },
 ];
 
 export function Exemple() {
@@ -54,11 +54,11 @@ export function Exemple() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              <Tr cells={["Matières premières", "4 kg", "40 €/kg", "160 €"]} />
-              <Tr cells={["MOD", "1 h", "140 €/h", "140 €"]} />
-              <Tr cells={["Centre Fabrication (1h-machine)", "1 h", "40 €/h", "40 €"]} />
-              <Tr cells={["Centre Montage (0,4h-ouvrier)", "0,4 h", "60 €/h", "24 €"]} />
-              <Tr bold cells={["TOTAL", "—", "—", "364 €"]} />
+              <Tr cells={["Matières premières", "4 kg", "6 000 DA/kg", "24 000 DA"]} />
+              <Tr cells={["MOD", "1 h", "21 000 DA/h", "21 000 DA"]} />
+              <Tr cells={["Centre Fabrication (1h-machine)", "1 h", "6 000 DA/h", "6 000 DA"]} />
+              <Tr cells={["Centre Montage (0,4h-ouvrier)", "0,4 h", "9 000 DA/h", "3 600 DA"]} />
+              <Tr bold cells={["TOTAL", "—", "—", "54 600 DA"]} />
             </TableBody>
           </Table>
         </SubBlock>
@@ -75,11 +75,11 @@ export function Exemple() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              <Tr cells={["MP", "16 500 kg", "40 €/kg", "660 000 €"]} />
-              <Tr cells={["MOD", "4 000 h", "145 €/h", "580 000 €"]} />
-              <Tr cells={["Fabrication", "4 000 h-machines", "40 €/u", "160 000 €"]} />
-              <Tr cells={["Montage", "2 000 h-ouvriers", "50 €/u", "100 000 €"]} />
-              <Tr bold cells={["TOTAL", "—", "—", "1 500 000 €"]} />
+              <Tr cells={["MP", "16 500 kg", "6 000 DA/kg", "99 000 000 DA"]} />
+              <Tr cells={["MOD", "4 000 h", "21 750 DA/h", "87 000 000 DA"]} />
+              <Tr cells={["Fabrication", "4 000 h-machines", "6 000 DA/u", "24 000 000 DA"]} />
+              <Tr cells={["Montage", "2 000 h-ouvriers", "7 500 DA/u", "15 000 000 DA"]} />
+              <Tr bold cells={["TOTAL", "—", "—", "225 000 000 DA"]} />
             </TableBody>
           </Table>
         </SubBlock>
@@ -99,17 +99,17 @@ export function Exemple() {
             </TableHeader>
             <TableBody>
               {[
-                ["MP", "660 000 €", "672 000 €", "720 000 €", "−12 000 €", "🟢 Favorable"],
-                ["MOD", "580 000 €", "588 000 €", "630 000 €", "−8 000 €", "🟢 Favorable"],
+                ["MP", "99 000 000 DA", "100 800 000 DA", "108 000 000 DA", "−1 800 000 DA", "🟢 Favorable"],
+                ["MOD", "87 000 000 DA", "88 200 000 DA", "94 500 000 DA", "−1 200 000 DA", "🟢 Favorable"],
                 [
                   "Fabrication",
-                  "160 000 €",
-                  "168 000 €",
-                  "180 000 €",
-                  "−8 000 €",
+                  "24 000 000 DA",
+                  "25 200 000 DA",
+                  "27 000 000 DA",
+                  "−1 200 000 DA",
                   "🟢 Favorable",
                 ],
-                ["Montage", "100 000 €", "100 800 €", "108 000 €", "−800 €", "🟢 Favorable"],
+                ["Montage", "15 000 000 DA", "15 120 000 DA", "16 200 000 DA", "−120 000 DA", "🟢 Favorable"],
               ].map((c) => (
                 <Tr key={c[0]} cells={c} />
               ))}
@@ -117,10 +117,10 @@ export function Exemple() {
                 bold
                 cells={[
                   "TOTAL",
-                  "1 500 000 €",
-                  "1 528 800 €",
-                  "1 638 000 €",
-                  "−28 800 €",
+                  "225 000 000 DA",
+                  "229 320 000 DA",
+                  "245 700 000 DA",
+                  "−4 320 000 DA",
                   "🟢 Favorable",
                 ]}
               />
@@ -128,7 +128,7 @@ export function Exemple() {
           </Table>
           <div className="mt-6 rounded-xl bg-success-bg border border-success/30 p-5 text-success">
             <p className="font-semibold text-base">
-              Écart Global = 1 500 000 − 1 528 800 = −28 800 € → FAVORABLE ✓
+              Écart Global = 225 000 000 − 229 320 000 = −4 320 000 DA → FAVORABLE ✓
             </p>
             <p className="mt-1 text-sm opacity-90">
               L'entreprise a consommé moins de ressources que la norme préétablie.
@@ -149,7 +149,7 @@ export function Exemple() {
                   tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                 />
                 <Tooltip
-                  formatter={(v: number) => formatEuro(v)}
+                  formatter={(v: number) => formatDA(v)}
                   labelStyle={{ color: "#22334D", fontWeight: 600 }}
                 />
                 <Legend />

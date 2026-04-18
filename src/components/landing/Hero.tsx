@@ -5,7 +5,7 @@ interface Props {
   stats: { projects: number; centers: number; bestEcart: number };
 }
 
-import { formatEuro } from "@/lib/calculations";
+import { formatDA } from "@/lib/calculations";
 
 export function Hero({ goDashboard, stats }: Props) {
   return (
@@ -55,7 +55,7 @@ export function Hero({ goDashboard, stats }: Props) {
             <span className="font-semibold">{stats.centers}</span> Centres d'analyse
           </div>
           <div className="rounded-full border border-emerald-300/30 bg-emerald-400/10 px-4 py-2 backdrop-blur text-emerald-200">
-            Écart global : <span className="font-semibold">{formatEuro(stats.bestEcart)}</span>
+            Écart global : <span className="font-semibold">{formatDA(stats.bestEcart)}</span>
           </div>
         </div>
       </div>

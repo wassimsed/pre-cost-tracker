@@ -1,12 +1,18 @@
 import type { DirectCost, IndirectCenter, Project } from "./types";
 
-export function formatEuro(value: number): string {
+export const EUR_TO_DA_RATE = 150;
+
+export function eurToDa(value: number, rate = EUR_TO_DA_RATE): number {
+  return Math.round(value * rate);
+}
+
+export function formatDA(value: number): string {
   const rounded = Math.round(value);
   const sign = rounded < 0 ? "−" : "";
   const abs = Math.abs(rounded);
   // French: non-breaking space as thousands separator
   const str = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
-  return `${sign}${str}\u00A0€`;
+  return `${sign}${str}\u00A0DA`;
 }
 
 export function formatNumber(value: number, decimals = 0): string {

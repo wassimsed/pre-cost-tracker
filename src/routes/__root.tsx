@@ -35,7 +35,6 @@ export const Route = createRootRoute({
         content:
           "Outil interactif d'analyse des coûts préétablis et des écarts en comptabilité analytique. Inspiré des grands logiciels FP&A.",
       },
-      { name: "author", content: "ESI 2CS — Projet ASI" },
       { property: "og:title", content: "CostFlow — Méthode des Coûts Préétablis" },
       {
         property: "og:description",

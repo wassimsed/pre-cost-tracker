@@ -21,7 +21,7 @@ import {
   budgetAt,
   computeProject,
   cuoAt,
-  formatEuro,
+  formatDA,
   formatNumber,
 } from "@/lib/calculations";
 import { uid } from "@/lib/storage";
@@ -262,7 +262,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                   />
                   <NumField
                     label="Coût unitaire standard *"
-                    suffix="€"
+                    suffix="DA"
                     value={d.coutUnitaireStandard || ""}
                     onChange={(v) =>
                       setDirects((arr) =>
@@ -279,7 +279,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                   <p className="font-semibold text-primary">
                     Coût std unitaire = {formatNumber(d.quantiteStandard, 2)} ×{" "}
                     {formatNumber(d.coutUnitaireStandard, 2)} ={" "}
-                    {formatEuro(d.quantiteStandard * d.coutUnitaireStandard)}/unité
+                    {formatDA(d.quantiteStandard * d.coutUnitaireStandard)}/unité
                   </p>
                   <p className="text-xs text-muted-foreground italic mt-1">
                     Formule : Coût préétabli = Quantité standard × Coût unitaire standard
@@ -344,7 +344,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                     </Field>
                     <NumField
                       label="Charges Fixes totales *"
-                      suffix="€"
+                      suffix="DA"
                       value={c.chargesFixes || ""}
                       onChange={(v) =>
                         setCenters((arr) =>
@@ -357,7 +357,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                     />
                     <NumField
                       label="Charges Variables / UO *"
-                      suffix="€"
+                      suffix="DA"
                       value={c.chargesVariablesUnitaires || ""}
                       onChange={(v) =>
                         setCenters((arr) =>
@@ -411,7 +411,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                     />
                     <NumField
                       label="Coût unitaire réel de l'UO *"
-                      suffix="€"
+                      suffix="DA"
                       value={c.coutUnitaireReelUO || ""}
                       onChange={(v) =>
                         setCenters((arr) =>
@@ -428,11 +428,11 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                     <p className="font-semibold text-primary">
                       Budget Standard(An) = {formatNumber(c.chargesFixes)} + (
                       {formatNumber(c.chargesVariablesUnitaires)} × {formatNumber(c.activiteNormale)}
-                      ) = {formatEuro(bs)}
+                      ) = {formatDA(bs)}
                     </p>
                     <p className="font-semibold text-primary">
-                      CUO standard = {formatEuro(bs)} / {formatNumber(c.activiteNormale)} ={" "}
-                      {formatEuro(cuo)}/UO
+                      CUO standard = {formatDA(bs)} / {formatNumber(c.activiteNormale)} ={" "}
+                      {formatDA(cuo)}/UO
                     </p>
                     <p className="text-xs text-muted-foreground italic">
                       Formule : CUO standard = Budget Standard(An) / An
@@ -473,7 +473,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                   />
                   <NumField
                     label="Coût unitaire réel *"
-                    suffix="€"
+                    suffix="DA"
                     value={d.coutUnitaireReel || ""}
                     onChange={(v) =>
                       setDirects((arr) =>
@@ -488,7 +488,7 @@ export function NewProjectWizard({ onCreate, onCancel }: Props) {
                 <div className="rounded-lg bg-muted/40 p-3 text-sm">
                   <p className="font-semibold text-primary">
                     CRPR = {formatNumber(d.quantiteReelle)} × {formatNumber(d.coutUnitaireReel, 2)}{" "}
-                    = {formatEuro(d.quantiteReelle * d.coutUnitaireReel)}
+                    = {formatDA(d.quantiteReelle * d.coutUnitaireReel)}
                   </p>
                   <p className="text-xs text-muted-foreground italic mt-1">
                     Formule : CRPR = Quantités réellement consommées × Coût unitaire réel
@@ -613,16 +613,16 @@ function Recap({ project }: { project: Project }) {
             {rows.map((r) => (
               <TableRow key={r.id}>
                 <TableCell className="font-medium">{r.label}</TableCell>
-                <TableCell className="text-right">{formatEuro(r.CRPR)}</TableCell>
-                <TableCell className="text-right">{formatEuro(r.CPPR)}</TableCell>
-                <TableCell className="text-right">{formatEuro(r.CPPP)}</TableCell>
+                <TableCell className="text-right">{formatDA(r.CRPR)}</TableCell>
+                <TableCell className="text-right">{formatDA(r.CPPR)}</TableCell>
+                <TableCell className="text-right">{formatDA(r.CPPP)}</TableCell>
               </TableRow>
             ))}
             <TableRow className="bg-primary/5 font-bold">
               <TableCell>TOTAL</TableCell>
-              <TableCell className="text-right">{formatEuro(t.CRPR)}</TableCell>
-              <TableCell className="text-right">{formatEuro(t.CPPR)}</TableCell>
-              <TableCell className="text-right">{formatEuro(t.CPPP)}</TableCell>
+              <TableCell className="text-right">{formatDA(t.CRPR)}</TableCell>
+              <TableCell className="text-right">{formatDA(t.CPPR)}</TableCell>
+              <TableCell className="text-right">{formatDA(t.CPPP)}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -632,13 +632,13 @@ function Recap({ project }: { project: Project }) {
           }`}
         >
           <p className="text-xs uppercase tracking-wider font-bold">Écart Global</p>
-          <p className="text-3xl font-bold mt-1">{formatEuro(t.ecartGlobal)}</p>
+          <p className="text-3xl font-bold mt-1">{formatDA(t.ecartGlobal)}</p>
           <div className="mt-2">
             <VarianceBadge value={t.ecartGlobal} large />
           </div>
         </div>
         <FormulaBlock>
-{`Écart Global = CRPR − CPPR = ${formatEuro(t.CRPR)} − ${formatEuro(t.CPPR)} = ${formatEuro(t.ecartGlobal)}`}
+{`Écart Global = CRPR − CPPR = ${formatDA(t.CRPR)} − ${formatDA(t.CPPR)} = ${formatDA(t.ecartGlobal)}`}
         </FormulaBlock>
       </CardContent>
     </Card>

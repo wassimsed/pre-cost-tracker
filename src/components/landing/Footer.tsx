@@ -11,7 +11,7 @@ const links = [
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-8 items-center">
         <div className="flex items-center gap-2">
           <TrendingUp className="h-6 w-6" />
           <div>
@@ -26,11 +26,10 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p className="text-sm md:text-right opacity-90">ESI — 2CS SIT | Projet ASI</p>
       </div>
       <div className="border-t border-white/10">
         <p className="max-w-7xl mx-auto px-6 py-4 text-xs text-center opacity-70">
-          © 2024 CostFlow. Conçu pour l'apprentissage de la comptabilité analytique.
+          © 2024 CostFlow.
         </p>
       </div>
     </footer>

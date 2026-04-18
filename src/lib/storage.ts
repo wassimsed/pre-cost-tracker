@@ -1,6 +1,10 @@
 import type { Project } from "./types";
+import { eurToDa } from "./calculations";
 
 const KEY = "costflow_projects";
+const CURRENCY_VERSION_KEY = "costflow_currency_version";
+const CURRENCY_VERSION = "dzd-v1";
+const da = eurToDa;
 
 const MOCK: Project[] = [
   {
@@ -18,18 +22,18 @@ const MOCK: Project[] = [
         element: "Matières premières",
         unite: "kg",
         quantiteStandard: 4,
-        coutUnitaireStandard: 40,
+        coutUnitaireStandard: da(40),
         quantiteReelle: 16500,
-        coutUnitaireReel: 40,
+        coutUnitaireReel: da(40),
       },
       {
         id: "dc-002",
         element: "Main-d'œuvre directe (MOD)",
         unite: "h",
         quantiteStandard: 1,
-        coutUnitaireStandard: 140,
+        coutUnitaireStandard: da(140),
         quantiteReelle: 4000,
-        coutUnitaireReel: 145,
+        coutUnitaireReel: da(145),
       },
     ],
     indirectCenters: [
@@ -37,23 +41,23 @@ const MOCK: Project[] = [
         id: "ic-001",
         nom: "Centre Fabrication",
         natureUO: "Heure-machine",
-        chargesFixes: 150000,
-        chargesVariablesUnitaires: 10,
+        chargesFixes: da(150000),
+        chargesVariablesUnitaires: da(10),
         activiteNormale: 5000,
         uoStandardParUnite: 1,
         uoReellesConsommees: 4000,
-        coutUnitaireReelUO: 40,
+        coutUnitaireReelUO: da(40),
       },
       {
         id: "ic-002",
         nom: "Centre Montage",
         natureUO: "Heure-ouvrier",
-        chargesFixes: 80000,
-        chargesVariablesUnitaires: 20,
+        chargesFixes: da(80000),
+        chargesVariablesUnitaires: da(20),
         activiteNormale: 2000,
         uoStandardParUnite: 0.4,
         uoReellesConsommees: 2000,
-        coutUnitaireReelUO: 50,
+        coutUnitaireReelUO: da(50),
       },
     ],
   },
@@ -71,18 +75,18 @@ const MOCK: Project[] = [
         element: "Matières premières",
         unite: "kg",
         quantiteStandard: 5,
-        coutUnitaireStandard: 30,
+        coutUnitaireStandard: da(30),
         quantiteReelle: 17000,
-        coutUnitaireReel: 32,
+        coutUnitaireReel: da(32),
       },
       {
         id: "dc-004",
         element: "Main-d'œuvre directe (MOD)",
         unite: "h",
         quantiteStandard: 1.5,
-        coutUnitaireStandard: 120,
+        coutUnitaireStandard: da(120),
         quantiteReelle: 5000,
-        coutUnitaireReel: 125,
+        coutUnitaireReel: da(125),
       },
     ],
     indirectCenters: [
@@ -90,12 +94,12 @@ const MOCK: Project[] = [
         id: "ic-003",
         nom: "Centre Assemblage",
         natureUO: "Heure-ouvrier",
-        chargesFixes: 200000,
-        chargesVariablesUnitaires: 45,
+        chargesFixes: da(200000),
+        chargesVariablesUnitaires: da(45),
         activiteNormale: 4000,
         uoStandardParUnite: 1,
         uoReellesConsommees: 3200,
-        coutUnitaireReelUO: 100,
+        coutUnitaireReelUO: da(100),
       },
     ],
   },
@@ -105,15 +109,49 @@ function isBrowser() {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
 }
 
+function markCurrencyVersion() {
+  window.localStorage.setItem(CURRENCY_VERSION_KEY, CURRENCY_VERSION);
+}
+
+function migrateProjectToDA(project: Project): Project {
+  return {
+    ...project,
+    directCosts: project.directCosts.map((d) => ({
+      ...d,
+      coutUnitaireStandard: da(d.coutUnitaireStandard),
+      coutUnitaireReel: da(d.coutUnitaireReel),
+    })),
+    indirectCenters: project.indirectCenters.map((c) => ({
+      ...c,
+      chargesFixes: da(c.chargesFixes),
+      chargesVariablesUnitaires: da(c.chargesVariablesUnitaires),
+      coutUnitaireReelUO: da(c.coutUnitaireReelUO),
+    })),
+  };
+}
+
+function migrateProjectsIfNeeded(projects: Project[]): Project[] {
+  if (window.localStorage.getItem(CURRENCY_VERSION_KEY) === CURRENCY_VERSION) {
+    return projects;
+  }
+
+  const migrated = projects.map(migrateProjectToDA);
+  window.localStorage.setItem(KEY, JSON.stringify(migrated));
+  markCurrencyVersion();
+  return migrated;
+}
+
 export function loadProjects(): Project[] {
   if (!isBrowser()) return MOCK;
   try {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) {
       window.localStorage.setItem(KEY, JSON.stringify(MOCK));
+      markCurrencyVersion();
       return MOCK;
     }
-    return JSON.parse(raw) as Project[];
+    const projects = JSON.parse(raw) as Project[];
+    return migrateProjectsIfNeeded(projects);
   } catch {
     return MOCK;
   }
@@ -122,6 +160,7 @@ export function loadProjects(): Project[] {
 export function saveProjects(projects: Project[]): void {
   if (!isBrowser()) return;
   window.localStorage.setItem(KEY, JSON.stringify(projects));
+  markCurrencyVersion();
 }
 
 export function uid(prefix = "id"): string {
